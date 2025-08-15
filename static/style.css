@@ -1,0 +1,97 @@
+/* Common Styles */
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(45deg, #1c1c1c, #3a3a3a);
+    background-size: 300% 300%;
+    animation: gradientAnimation 10s infinite alternate;
+    text-align: center;
+    position: relative;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.container {
+    background: rgba(50, 50, 50, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+    width: 80%;
+    max-width: 600px;
+}
+
+/* Prediction Page Specific */
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    background: rgba(28, 28, 28, 0.6);
+    color: white;
+    resize: none;
+}
+
+button {
+    background: linear-gradient(90deg, #232526, #414345);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.3s ease-in-out;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.sarcastic {
+    color: #ff6600;
+}
+
+.not-sarcastic {
+    color: #00ffcc;
+}
+
+/* Floating ash animation */
+.floating-ash {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(100, 100, 100, 0.2);
+    filter: blur(15px);
+    animation: floatAsh 6s infinite ease-in-out alternate, colorChange 8s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes floatAsh {
+    0% { transform: translateY(0) translateX(0); opacity: 0.6; }
+    50% { transform: translateY(-40px) translateX(30px); opacity: 0.8; }
+    100% { transform: translateY(0) translateX(0); opacity: 0.6; }
+}
+
+@keyframes colorChange {
+    0% { background: rgba(100, 100, 100, 0.2); }
+    50% { background: rgba(150, 150, 150, 0.3); }
+    100% { background: rgba(80, 80, 80, 0.2); }
+}
